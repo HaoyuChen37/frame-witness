@@ -1,0 +1,92 @@
+{
+  "exact_closures_each": 6,
+  "positive_depth_both": true,
+  "nonparallel_axes_both": true,
+  "scale_factors": [
+    "1/1000",
+    "1000"
+  ],
+  "cases": {
+    "missing": {
+      "outcome": "UNRESOLVED",
+      "reason": "missing"
+    },
+    "origin-A": {
+      "outcome": "A_ONLY",
+      "squared_mm": [
+        "0",
+        "265000"
+      ],
+      "distance_mm": [
+        0.0,
+        514.781507
+      ]
+    },
+    "origin-B": {
+      "outcome": "B_ONLY",
+      "squared_mm": [
+        "265000",
+        "0"
+      ],
+      "distance_mm": [
+        514.781507,
+        0.0
+      ]
+    },
+    "neither": {
+      "outcome": "CONFLICT",
+      "squared_mm": [
+        "3600",
+        "244600"
+      ],
+      "distance_mm": [
+        60.0,
+        494.570521
+      ]
+    },
+    "loose": {
+      "outcome": "UNRESOLVED",
+      "squared_mm": [
+        "66250",
+        "66250"
+      ],
+      "distance_mm": [
+        257.390754,
+        257.390754
+      ]
+    },
+    "nonzero": {
+      "outcome": "A_ONLY",
+      "squared_mm": [
+        "0",
+        "202600"
+      ],
+      "distance_mm": [
+        0.0,
+        450.111097
+      ]
+    },
+    "boundary": {
+      "outcome": "A_ONLY",
+      "squared_mm": [
+        "4",
+        "265604"
+      ],
+      "distance_mm": [
+        2.0,
+        515.36783
+      ]
+    },
+    "poor-location": {
+      "outcome": "UNRESOLVED",
+      "squared_mm": [
+        "5625",
+        "5625"
+      ],
+      "distance_mm": [
+        75.0,
+        75.0
+      ]
+    }
+  }
+}

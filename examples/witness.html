@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Frame Witness · one query, four outcomes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f1;color:#162541;font:16px/1.48 system-ui,sans-serif}
+main{width:min(1120px,94%);margin:auto;padding:26px 0 48px}header,.row,.nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header,.eyebrow,code,b,.label{font-family:ui-monospace,Consolas,monospace}header{border-bottom:1px solid #ccd1d2;padding:0 0 17px;font-size:13px;letter-spacing:.04em}
+h1,h2,p{margin:0}h1{letter-spacing:-.035em;font-size:clamp(32px,5.2vw,64px);font-weight:580;line-height:1.04;margin:32px 0 14px}
+h2{font-size:21px;font-weight:620}.lead{color:#52617a;max-width:880px;font-size:18px}
+.grid{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(320px,1fr);gap:16px;margin:26px 0 18px}
+.card{background:#fff;border:1px solid #d8dbde;border-radius:18px;padding:24px;min-width:0}.eyebrow,.label{font-size:12px;font-weight:600;letter-spacing:.065em;color:#5d697c;text-transform:uppercase}
+.diagram{background:#172942;color:#ecf1fc;border-color:#172942;display:flex;flex-direction:column;justify-content:space-between}
+.diagram code{font-size:15px}.diagram .eyebrow{color:#c5d3e8}.branch{display:grid;grid-template-columns:1fr auto;gap:5px;padding:15px 0 0;border-top:1px solid #4a5871}.branch+.branch{margin-top:17px}
+.brA,.brB{font-weight:650}.brA{color:#8bede0}.brB{color:#ffbe81}.branch small{color:#b4c2d7}
+#scene{display:block;width:100%;max-height:300px;margin:8px auto;overflow:visible}svg text{font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.box{color:#40506a;font-size:14px}select{font:inherit;color:inherit;width:100%;background:white;border:1px solid #c1ccd9;border-radius:9px;padding:10px;margin:8px 0 15px}input[type=range]{width:100%;accent-color:#134d89;margin:10px 0 15px}
+#facts{min-height:50px}.badge{display:inline-block;border-radius:6px;background:#e3e9f4;padding:3px 8px;font-size:12px}#outcome{margin-top:18px;padding:16px;background:#edf1fa;border-radius:11px}
+#outcome[data-key=CONFLICT]{background:#fee9df}#outcome[data-key=A_ONLY],#outcome[data-key=B_ONLY]{background:#d8f4e9}
+#outcome h2{margin-bottom:6px}.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pairs div{background:#f6f7f9;border-radius:9px;padding:12px}.pairs b{display:block;font-size:19px;margin-top:4px}
+footer{padding:2px 4px 0;color:#55637a;font-size:14px}details{margin:16px 0;padding:17px 23px;border:1px solid #d3d9df;border-radius:13px;background:white}
+details p{margin-top:12px}summary{cursor:pointer;font-weight:630}code{overflow-wrap:anywhere;font-size:14px}a{color:#144f81;text-underline-offset:3px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.card{padding:18px}.grid{margin-top:18px}header{font-size:11px}.row{flex-wrap:wrap}.lead{font-size:16px}.branch{grid-template-columns:1fr}.pairs b{font-size:16px}.diagram code{font-size:14px}svg text{font-size:16px}.branch small{display:none}}
+</style></head>
+<body><main>
+<header><strong>FRAME WITNESS</strong><span>KNOLO V5　/　SYNTHETIC FIXTURE</span></header>
+<h1>Two exact fits. One camera.</h1>
+<p class="lead">Reversing both input directions exchanges the fixed transforms. Both fits close on all six poses. Which one maps a camera point to the gripper?</p>
+<div class="grid">
+<section class="card diagram">
+<div class="row"><span class="eyebrow">Point predictions · gripper frame</span><span id="apart"></span></div>
+<svg id="scene" role="img" aria-label="A and B predict different coordinates for one camera point" viewBox="0 0 580 276"></svg>
+<div>
+<div class="branch"><code class="brA">A　Hᵢ X Cᵢ = Y</code><code id="a"></code><small>Original input directions</small><small>Predicted xyz in mm</small></div>
+<div class="branch"><code class="brB">B　Hᵢ⁻¹ Y Cᵢ⁻¹ = X</code><code id="b"></code><small>Both input directions reversed</small><small>Predicted xyz in mm</small></div>
+</div></section>
+<section class="card">
+<label class="eyebrow" for="point">Independent observation</label>
+<select id="point"><option>No reference measurement</option><option>Origin near A</option><option>Origin near B</option><option>Neither prediction fits</option><option>Loose measurement</option><option>Nonzero camera point</option><option>Exactly at the limit</option><option>Poorly separated predictions</option></select>
+<p id="facts" class="box"></p>
+<div class="row"><label for="tolerance" class="box">Tolerance, inclusive</label><b id="amount"></b></div>
+<input id="tolerance" type="range" min="0" max="600" step="1" value="2">
+<div class="pairs"><div><span class="label">Error A</span><b id="ra"></b></div><div><span class="label">Error B</span><b id="rb"></b></div></div>
+<div id="outcome" role="status"><h2 id="heading"></h2><p id="reason" class="box"></p></div>
+</section></div>
+<footer>Front projection in the x–z plane. Error tests use all three coordinates. The dashed line joins the two hypotheses. A white ring marks the reference when present.</footer>
+<details><summary>What the Knolo query establishes</summary>
+<p>The query <code>simultaneous inverse ambiguity</code> retrieves the <a href="../skills/dual-inversion/SKILL.md">dual-inversion guidance</a>. Its <a href="../evidence/query.receipt.json">portable receipt</a> checks the retrieval on a pinned image. It cannot certify a frame label. Change the observation above and the receipt stays unchanged.</p>
+<p>Check the <a href="../evidence/verify.json">verification</a>, <a href="../evidence/cite.json">citation</a> and <a href="../evidence/search.json">retrieved content</a>. The <a href="../scripts/geometry.py">separate rational arithmetic check</a> verifies the <a href="poses.json">six pose pairs</a> and eight decisions offline.</p>
+<p>Run <code>python3 -B scripts/replay.py</code> after installing the pinned packages. This viewer reads no files and runs no verification on your behalf.</p>
+</details>
+<footer>All points are invented for this example. Use independent instrument readings with realistic uncertainty on real equipment. A single point cannot validate a complete pose.</footer>
+</main>
+<script>
+const cases=[
+ [null,null,2],[[0,0,0],[60,-20,80],2],[[0,0,0],[260,130,530],2],[[0,0,0],[120,-20,80],2],
+ [[0,0,0],[160,55,305],300],[[15,20,400],[40,-5,480],1],[[0,0,0],[60,-22,80],2],[[0,-100,225],[160,55,305],75]];
+const $=id=>document.getElementById(id),xyz=p=>'('+p.join(', ')+')';
+const diff=(a,b)=>a.reduce((n,t,i)=>n+(t-b[i])**2,0);
+function chart(a,b,q){
+ const h=(p)=>[53+(p[0]+50)*1.15,241-p[2]*.37];
+ const [x,y]=h(a),[u,v]=h(b);
+ let out='';
+ for(let n=0;n<6;n++){
+  const x=53+n*86;
+  out+='<path d="M'+x+' 21V242" stroke="#334863"/>';
+ }
+ for(let n=0;n<=5;n++){
+  const y=241-n*44;
+  out+='<path d="M50 '+y+' H536" stroke="#334863"/>';
+ }
+ out+='<text x="6" y="26" fill="#a5b9d7">z ↑</text><text x="534" y="264" fill="#a5b9d7">x →</text>';
+ out+='<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="#c1cfe5" stroke-width="2" stroke-dasharray="6 5"/>';
+ for(const [w,k,clr,l] of [[x,y,'#8bede0','A'],[u,v,'#ffbe81','B']]){
+  const same=Math.hypot(x-u,y-v)<30;
+  const dir=l==='A'?-1:1;
+  out+='<circle cx="'+w+'" cy="'+k+'" r="'+(same&&l==='A'?11:7)+'" fill="'+clr+'"/><text x="'+(w+dir*25-4)+'" y="'+(k+5)+'" font-weight="700" fill="'+clr+'">'+l+'</text>';
+ }
+ if(q){
+  const [x,y]=h(q);
+  out+='<circle cx="'+x+'" cy="'+y+'" r="15" fill="none" stroke="#fff" stroke-width="2.5"/>';
+ }
+ $('scene').innerHTML=out;
+}
+function update(reset){
+ const [p,q,t]=cases[$('point').selectedIndex];
+ if(reset)$('tolerance').value=t;
+ $('tolerance').disabled=!q;
+ const limit=Number($('tolerance').value),[x,y,z]=p||[0,0,0],a=[60-y,x-20,z+80],b=[260+y,x+130,530-z];
+ const delta=Math.sqrt(diff(a,b));
+ $('a').textContent=xyz(a);$('b').textContent=xyz(b);$('apart').textContent=delta.toFixed(2)+' mm apart';
+ $('facts').textContent=q?'Camera '+xyz(p)+' → reference '+xyz(q)+' mm.':'Only the paired transforms are available. The plot shows the predicted camera origin.';
+ $('amount').textContent=q?limit+' mm':'—';chart(a,b,q);
+ const ra=q?diff(a,q):null,rb=q?diff(b,q):null;
+ $('ra').textContent=q?Math.sqrt(ra).toFixed(2)+' mm':'—';$('rb').textContent=q?Math.sqrt(rb).toFixed(2)+' mm':'—';
+ const A=q&&ra<=limit**2,B=q&&rb<=limit**2;
+ const key=!q||(A&&B)?'UNRESOLVED':A?'A_ONLY':B?'B_ONLY':'CONFLICT';
+ const message={A_ONLY:['A alone fits','Among the two candidates only A meets the tolerance. Check more points to validate a pose.'],B_ONLY:['B alone fits','Among the two candidates only B meets the tolerance. Check more points to validate a pose.'],UNRESOLVED:['Unresolved',q?'Both predictions meet the tolerance. Choose a point with greater separation or reduce uncertainty.':'The closure equations alone cannot choose. Add a reference or check the export convention.'],CONFLICT:['Conflict','Neither candidate fits. Recheck the point, its units and the frame labels.']};
+ $('outcome').dataset.key=key;$('heading').textContent=message[key][0];$('reason').textContent=message[key][1];
+}
+$('point').onchange=()=>update(true);$('tolerance').oninput=()=>update(false);update(true);
+</script></body></html>

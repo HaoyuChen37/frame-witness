@@ -1,0 +1,7 @@
+{
+  "query": "simultaneous inverse ambiguity",
+  "receiptId": "qr_e6d3e9c900fc4767846b40de",
+  "objectId": "sha256-e2b37b7e808047c7b8ba66ea04c88f4e2b781669ba34c8f4c2a92f67daa7ef36",
+  "stateRoot": "sha256-a8eb5af0d45bc1e8da7729279b9d553e02df2288b764f90f075c9875bcdedeb8",
+  "content": "source: skills/dual-inversion/SKILL.md\nlocator: lines 6-13\n\n# Simultaneous inverse ambiguity\n\nWhen H_i X C_i = Y for all i, left multiplication by H_i⁻¹ and right multiplication by C_i⁻¹ gives H_i⁻¹ Y C_i⁻¹ = X. Reinterpret both lists in reverse and the two constant transforms exchange roles. Both algebraic fits can be exact even with rotations about multiple axes.\n\nIf X and Y differ and both frame labels are unknown, return UNRESOLVED. Report the two candidates with their assumed source directions. A lower noisy residual, extra poses of the same kind or a held-out row from the same convention cannot establish semantics. Both board depths can be positive. Check a physical reference tied to the intended output frame.\n\nThe equality exchanges the roles of the constants under a different interpretation. Taking an inverse of the entire product would reverse multiplication order and is a different operation. When X equals Y the two candidate matrices coincide. Ambiguous labels can remain even then."
+}

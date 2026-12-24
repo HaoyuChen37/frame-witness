@@ -1,0 +1,51 @@
+[
+  {
+    "topic": "dual-inversion",
+    "query": "simultaneous inverse ambiguity",
+    "objectId": "sha256-e2b37b7e808047c7b8ba66ea04c88f4e2b781669ba34c8f4c2a92f67daa7ef36",
+    "match": "all",
+    "source": "source: skills/dual-inversion/SKILL.md"
+  },
+  {
+    "topic": "independent-point",
+    "query": "independent point discriminator",
+    "objectId": "sha256-deb8d2c8971485435da8eb3481aed3cf98168d83d405cea7dbf2b33919cb7f85",
+    "match": "all",
+    "source": "source: skills/independent-point/SKILL.md"
+  },
+  {
+    "topic": "common-scale",
+    "query": "shared metric scale",
+    "objectId": "sha256-2b4c0de1528c8917882275627145dbc909e72ca02a23287e33afac6069b455e1",
+    "match": "all",
+    "source": "source: skills/common-scale/SKILL.md"
+  },
+  {
+    "topic": "frame-directions",
+    "query": "camera gripper reference frames",
+    "objectId": "sha256-39e3af824d39d4457f8b01f3af0974822b32efc3198db41d6aa6eb6e3e7909e9",
+    "match": "all",
+    "source": "source: skills/frame-directions/SKILL.md"
+  },
+  {
+    "topic": "axis-diversity",
+    "query": "nonparallel rotation axes",
+    "objectId": "sha256-2fc2f9960c201ba4a8e199eb74a8785ea1b393c16e1047aee1e280e472bf48a4",
+    "match": "all",
+    "source": "source: skills/axis-diversity/SKILL.md"
+  },
+  {
+    "topic": "one-sided-error",
+    "query": "one sided reversal",
+    "objectId": "sha256-ed10e917cf3c0c2b6f6691d87f5bb68ac48a71e05c629324ff13c89b0bda8dd0",
+    "match": "all",
+    "source": "source: skills/one-sided-error/SKILL.md"
+  },
+  {
+    "topic": "receipt-boundary",
+    "query": "query provenance boundary",
+    "objectId": "sha256-0e99d9e94b98da5322fa14bb92537a340850a3cae4763aae2f719a5506416604",
+    "match": "all",
+    "source": "source: skills/receipt-boundary/SKILL.md"
+  }
+]
